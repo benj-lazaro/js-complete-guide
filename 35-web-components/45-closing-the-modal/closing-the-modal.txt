@@ -64,6 +64,8 @@ Closing The Modal
         - Access the property "this.isOpen"
             - Assign the boolean value of false
 
+            - NOTE: Allows the modal to be re-opened again after it has been closed
+
 
     - Inside the private method "_cancel()"
         - Call the method "hide()"
@@ -73,8 +75,25 @@ Closing The Modal
         - Call the method "hide()"
         
 
+    - Back in the Constructor method
+        - Access the constant "cancelButton"
+            - Chain the method ".addEventListener()"
+            - Pass the following arguments
+                - 1st = "click"
+                - 2nd = "this._cancel.bind(this)"
+
+        - Access the constant "confirmButton"
+            - Chain the method ".addEventListener()"
+            - Pass the following arguments
+                - 1st = "click"
+                - 2nd = "this._confirm.bind(this)"
+
+
     - Save the changes
         - Load / reload the browser
 
-        - Clicking the "Cancel" or "Ok" buttons
+        - Clicking the button "Show Details & Confirm"
+            - Opens the modal
+
+        - Clicking the modal's "Cancel" or "Ok" button
             - Closes the modal
