@@ -1,0 +1,80 @@
+Closing The Modal
+-----------------
+- Implement the logic that allows to close the modal
+    - By making the modal's buttons work (e.g. Cancel & Ok)
+    - Clicking either button closes the modal
+
+
+- On the practice code (index.html)
+    - In the inline JavaScript code
+        - Access the global constant "modal"
+            - Chain the method ".addEventListener()"
+            
+            - Pass the following arguments:
+                - 1st = "confirm" (NOT a built-in Event)
+                - 2nd = Arrow function
+
+            - Inside the Arrow function
+                - Call "console.log()"
+                - Pass "Confirmed..." as an argument value
+
+        - Access the global constant "modal"
+            - Chain the method ".addEventListener()"
+            
+            - Pass the following arguments:
+                - 1st = "cancel" (NOT a built-in Event)
+                - 2nd = Arrow function
+
+            - Inside the Arrow function
+                - Call "console.log()"
+                - Pass "Cancelled..." as an argument value            
+
+
+    - In the Web Component's Template (modal.js)
+        - On the HTML element <button> w/ the content "Cancel"
+            - Add an HTML attribute "id"
+            - Assign the value "cancel-btn"
+
+        - On the HTML element <button> w/ the content "Confirm"
+            - Add an HTML attribute "id"
+            - Assign the value "confirm-btn"
+
+        - Declare a new constant named "cancelButton"
+            - Located w/in the Constructor method, outside of the Template
+            - Assign "this.shadowRoot.querySelector()" as value
+            - Pass "#cancel-btn" as an argument value
+
+        - Declare a new constant named "confirmButton"
+            - Located w/in the Constructor method, outside of the Template
+            - Assign "this.shadowRoot.querySelector()" as value
+            - Pass "#confirm-btn" as an argument value
+
+    
+    - Outside of the Web Component's Constructor method
+        - Create a new method named "hide"
+        - Create two (2) new private methods named "_cancel" & "_confirm"
+
+
+    - Inside the method "hide()"
+        - Call the method "this.hasAttribute("opened")" 
+
+        - If truthy
+            - Call "this.removeAttribute("opened")
+
+        - Access the property "this.isOpen"
+            - Assign the boolean value of false
+
+
+    - Inside the private method "_cancel()"
+        - Call the method "hide()"
+
+
+    - Inside the private method "_confirm()"
+        - Call the method "hide()"
+        
+
+    - Save the changes
+        - Load / reload the browser
+
+        - Clicking the "Cancel" or "Ok" buttons
+            - Closes the modal
