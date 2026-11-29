@@ -1,0 +1,112 @@
+Configuring Custom Events
+-------------------------
+- Implement the logic that
+    - Allows to listen to custom Events outside of the Web Component
+
+    - First approach (complex way)
+        - In the creation of a new Event
+            - Using the keyword "new" w/ the Constructor method "Event()"
+            - Pass the name of the custom Event as an argument value            
+            - Save it to a local constant
+
+        - Allows to pass an object as a 2nd argument value
+            - This object configures the behavior of the new Event
+
+        - Declare the property "bubbles"
+            - Assign it w/ the boolean value true
+
+            - Configures the custom Event if should "bubble" up or NOT
+                - Meaning if the custom Event should be available ONLY
+                - To the HTML element that dispatches it (or NOT)
+
+            - Assigning the boolean value of true
+                - Allows the custom Event to be handled by an Event Listener of 
+                    - The next HTML element up in the "Shadow DOM" tree
+
+        - Declare the property "composed"
+            - Assign it w/ the boolean value of true
+                
+            - Configures the custom Event to be triggered
+                - By an Event Listener outside of the Web Component
+            
+            - It allows the custom Event to "leave" the "Shadow DOM" tree
+                - If it is triggered from w/in the "Shadow DOM"
+
+            - Assigning the boolean value of false (default)
+                - The custom Event MUST NOT LEAVE the "Shadow DOM" tree
+
+        - NOTE: This approach allows for a custom Event to be triggered
+            - Inside the "Shadow DOM"
+            
+            - On some nested element w/in the "Shadow DOM"
+                - Bubbles up through the "Shadow DOM"
+                - Potentially leave the "Shadow DOM" through the property "composed"
+
+
+    - Second approach (simpler way)
+        - In the creation of a new Event
+            - Using the keyword "new" w/ the Constructor method "Event()"
+            - Pass the name of the custom Event as an argument value
+            - Save it to a local constant
+
+        - Access the Web Component itself using the keyword "this"
+            - Chain the method ".dispatchEvent()"
+            - Pass the local constant where the new (custom) Event is stored
+
+        - NOTE: This approach is the shorter alternative
+            - NOT requiring setup to configure the custom Event's behavior
+            
+            - The custom Event is triggered from the Web Component itself
+                - NOT from inside the "Shadow DOM"
+                - NOT on some nested element w/in the "Shadow DOM"
+
+
+
+- On the practice code (modal.js)
+    - In the Private method "_cancel()"
+        - Pass a JavaScript object as a 2nd argument to the Constructor method "Event()"
+
+        - Inside the JavaScript object
+            - Declare the property named "bubbles"
+                - Assign a boolean value of true
+
+            - Declare the property named "composed"
+                - Assign a boolean value of true
+
+            - NOTE: This allows the custom Event to "bubble up" w/in the "Shadow DOM"
+                - As well as to be triggered outside of the "Shadow DOM"
+
+    
+    - In the Private method "_confirm()"
+        - Create a local constant named "confirmEvent"
+            - Assign the keyword "new" & the Constructor method "Event()" as value
+                - Pass "confirm" as an argument value
+
+        - Access the Web Component
+            - Using the keyword "this"
+                - Chain the method ".dispatchEvent()"
+                - Pass the local constant "confirmEvent" as an argument value
+
+
+    - Save the changes
+        - Load / reload the web browser
+            - Launch the Chrome Dev Tools
+            - Click the tab "Console"
+
+        - Click the button "Show Details & Confirm"
+            - Opens the modal
+                - Returns "Opening modal..." in the tab "Console"
+
+        - Click the modal button "Cancel"
+            - Closes the modal
+                - Returns "Cancelled..." in the tab "Console"
+            
+            - NOTE: Confirms that the custom Event "cancel" is triggered
+                - Outside of the Web Component's "Shadow DOM"
+
+        - Click the modal button "Confirm"
+            - Closes the modal
+                - Returns "Confirmed..." in the tab "Console"
+
+            - NOTE: Confirms that the custom Event "cancel" is triggered
+                - Outside of the Web Component's "Shadow DOM"
