@@ -1,0 +1,107 @@
+Dispatching Custom Events
+-------------------------
+- Implement the logic to dispatch the custom Events "cancel" & "confirm"
+    - By using the respective Event Handler method for the "click" Event
+
+    - JavaScript has a way on a triggered Event Handler
+        - To automatically receive an object w/ some metadata about the built-in Event (i.e. "click")
+            - Provides access to the target HTML element that triggered the Event
+
+    - On the corresponding Event Handler method
+        - Define a parameter variable named "event"
+
+        - Create a new Event object
+            - Pass the custom name as an argument value
+            - Store the Event object in a local constant
+
+        - Access the target HTML responsible for triggering the Event
+            - Through the parameter variable "event"
+
+            - Chain the property ".target"
+                - To access the target HTML
+
+            - Chain the method ".dispatchEvent()"
+                - Pass the local constant that
+                - Contains the defined custom Event as an argument value
+
+        - NOTE: This dispatches the custom event that is
+            - Defined in the HTML document's embedded JavaScript code
+                - Through the method ".addEventListener()"
+
+        - IMPORTANT:
+            - This approach requires defining an Event Listener for the custom Event
+            
+            - The custom Event is dispatched from same the HTML element <button> that
+                - Was triggered by the Event "click"
+                            
+            - Making the custom Event "cancel"
+                - Available ONLY to the same HTML element <button>
+                - It does NOT leave the Web Component
+                - Making this approach NOT ideal
+
+            - This concern will be addressed on the next lesson
+
+
+- On the practice code (modal.js)
+    - In the private method "_cancel()"
+        - Define a parameter variable named "event"
+
+        - Create a local constant named "cancelEvent"
+            - Assign the constructor method "new Event()" as value
+            - Pass "cancel" as an argument value
+            - NOTE: Instantiates a new Event named "cancel"
+
+        - Access the parameter variable "event"
+            - Chain the property ".target"
+                - Grants access to the HTML element that triggered the "click" Event
+
+            - Chain the method ".dispatchEvent()"
+                - Pass the local constant "cancelEvent" as an argument value
+
+            - NOTE: This dispatches the custom Event "cancel" 
+                - From the corresponding HTML element <button> triggered by a "click" Event
+
+    
+    - Save the changes
+        - Load / reload the browser
+            - Launch Chrome's Dev Tools        
+
+        - Click the button "Show Details & Confirm"
+            - Launches the modal
+
+
+        - Click the modal's "Cancel" button
+            - Closes the modal
+            
+            - However, the message "Cancelled..." is not shown in the tab "Console"
+
+            - This is due to the Event "cancel" is still dispatched from the same
+                - HTML element <button> that was triggered by the Event "click"
+
+
+    - To (tentatively) address this approach:
+        - In the Web Component's Constructor method
+
+        - Access the local constant "cancelButton"
+            - Chain the method ".addEventListener()"
+
+            - Pass the argument values:
+                - 1st = "cancel"
+                - 2nd = an Arrow function
+
+            - In the Arrow function
+                - Call "console.log()"
+                - Pass "Cancelled inside the Web Component" as an argument value
+
+
+    - Save the changes
+        - Load / reload the browser
+            - Launch Chrome's Dev Tools
+
+        - Click the button "Show Details & Confirm"
+            - Launches the modal
+
+        - Click the modal's "Cancel" button
+            - Closes the modal
+            - The message "Cancelled inside the Web Component" is shown in the "Console" tab
+
