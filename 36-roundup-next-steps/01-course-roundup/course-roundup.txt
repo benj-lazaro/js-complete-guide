@@ -1,0 +1,12 @@
+Course Roundup
+--------------
+- In order to master JavaScript
+  - Apply what was learned
+    - To ensure of NOT LOSING the knowledge gained
+
+  - The course ONLY provides the solid foundation
+    - You become good at it by using what was learned
+
+  - Use the knowledge
+    - To build demo projects
+    - To apply it on day-to-day projects
