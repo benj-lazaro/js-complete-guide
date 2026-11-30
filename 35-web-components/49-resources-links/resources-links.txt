@@ -1,0 +1,16 @@
+Useful Resources & Links
+------------------------
+- MDN on Web Components
+    - Reference (https://developer.mozilla.org/en-US/docs/Web/Web_Components)
+
+
+- More about Templates & Slots
+    - Reference (https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots)
+
+
+- Google article on Custom Elements
+    - Reference (https://developers.google.com/web/fundamentals/web-components/customelements)
+
+
+- Google article on Shadow DOM
+    - Reference (https://developers.google.com/web/fundamentals/web-components/shadowdom)
