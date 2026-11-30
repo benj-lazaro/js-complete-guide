@@ -1,0 +1,64 @@
+Finishing It Up
+---------------
+- Implementing the logic that
+    - Closes the modal by clicking the backdrop
+    - Animating the modal as it opens & closes
+
+
+- On the practice code (modal.js)
+    - In the Constructor method
+        - Create a local constant named "backdrop"
+            - Assign the method "this.shadowRoot.querySelector()" as value
+            - Pass "#backdrop" as an argument value
+
+        - Access the local constant "backdrop"
+            - Attach the method ".addEventListener()"
+            - Pass the following argument values:
+                - 1st = "click"
+                - 2nd = "this._cancel.bind(this)"
+
+            - NOTE: This allows to close the modal
+                - By clicking the backdrop
+
+
+    - In the Web Component's Template styling
+        - On the ID Selector "#modal"
+            - Change the value of property "top"
+            - From 15vh down to 10vh
+            - NOTE: Sets the initial position of the modal a bit further up the DOM
+
+        - On the Element Selector "header"
+            - Add the property "bottom-border"
+            - Assign the value "1px solid #ccc"
+            - NOTE: Add a border between the modal's header & content
+
+        - On the Slotted Selector "::slotted(h1)"
+            - Add the property "margin"
+            - Assign the value of 0
+            - NOTE: Removes the unintentional margin space of the modal's HTML element <h1>
+
+        - Add a new Slotted Selector ":host([opened]) #modal"
+            - Add the property "top"
+            - Assign the value 15vh
+            - NOTE: Repositions the opened modal specifically (to its original position)
+
+        - Back on the ID Selector "#modal"
+            - Add the property "transition"
+            - Assign the value of "all 0.3s ease-out"
+            - NOTE: Provides the ease-out animation when opening & closing the modal
+            
+            - Reference (https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+
+    
+    - Save the changes
+        - Load / reload the browser
+        
+        - Click the button "Show Details & Confirm"
+            - Open the modal w/ an ease out transition
+
+        - Click the backdrop
+            - Closes the modal w/ an ease out transition
+
+        - Click either buttons "Cancel" or "Ok"
+            - Closes the modal w/ an ease out transition
+
